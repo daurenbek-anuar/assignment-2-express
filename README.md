@@ -1,11 +1,11 @@
 # Assignment 2 - Personal Portfolio Management System
 
-**Name:** Dauren<br>
+**Name:** Daurenbek Anuar<br>
 **Group:** SE-2514
 
 ## Objective
 
-A backend for portfolio information: people's profiles and their skills. It is written with Node.js and Express and split into models, controllers and routes. There is no frontend, everything is tested in Postman.
+A backend on Node.js and Express that stores profiles and their skills. There is no frontend, all requests are tested in Postman.
 
 ## How to run
 
@@ -14,110 +14,77 @@ npm install
 npm start
 ```
 
-The server runs on http://localhost:3000. Data is stored in arrays, so it goes back to the initial values after a restart.
+The server runs on http://localhost:3000. Data is stored in arrays and resets after a restart.
 
 ## Endpoints
 
-| Method | URL | What it does |
+| Method | Profiles | Skills |
 |---|---|---|
-| GET | /api/profiles | all profiles |
-| GET | /api/profiles/:id | one profile |
-| POST | /api/profiles | create a profile |
-| PUT | /api/profiles/:id | update a profile |
-| DELETE | /api/profiles/:id | delete a profile and its skills |
-| GET | /api/skills | all skills |
-| GET | /api/skills/:id | one skill |
-| POST | /api/skills | add a skill |
-| PUT | /api/skills/:id | update a skill |
-| DELETE | /api/skills/:id | delete a skill |
+| GET all | /api/profiles | /api/skills |
+| GET one | /api/profiles/:id | /api/skills/:id |
+| POST | /api/profiles | /api/skills |
+| PUT | /api/profiles/:id | /api/skills/:id |
+| DELETE | /api/profiles/:id | /api/skills/:id |
 
-`GET /api/error-test` always fails. It is only there to check the 500 response.
+Profile fields: `name`, `email`, `title`, `bio`. Skill fields: `profileId`, `name`, `level`. All of them are required.
 
-Body for creating or updating a profile (all fields are required):
+## Step 1. Server
 
-```json
-{
-  "name": "Timur",
-  "email": "timur@example.com",
-  "title": "QA Engineer",
-  "bio": "Tests web applications"
-}
-```
+Express server in `app.js`, port 3000, JSON is parsed with `express.json()`.
 
-Body for a skill:
+![Server](screenshots/01-server.png)
 
-```json
-{
-  "profileId": 1,
-  "name": "Docker",
-  "level": "Beginner"
-}
-```
+## Step 2. MVC structure
 
-Errors look like this: `{ "error": "Profile not found" }`
+Models keep the data, controllers handle requests, routes connect URLs to controllers. Validation and the logger are in `middleware`.
 
-## Steps
+![Structure](screenshots/02-structure.png)
 
-### Step 1. Project setup
+## Step 3. Profiles
 
-Created the project with `npm init -y` and installed Express with `npm install express`. The server is in `app.js`, it listens on port 3000 and reads JSON with `express.json()`.
-
-![Server is running](screenshots/01-server.png)
-
-### Step 2. MVC structure
-
-- `models/` - arrays with data and functions that work with them
-- `controllers/` - take data from the request, call the model, send the response
-- `routes/` - connect a URL to a controller function
-- `middleware/` - logger and validation
-
-![Project structure](screenshots/02-structure.png)
-
-### Step 3. Profile CRUD
-
-**Get all profiles - 200**
+**Get all - 200**
 
 ![Get all profiles](screenshots/03-get-profiles.png)
 
-**Get one profile - 200**
+**Get one - 200**
 
 ![Get one profile](screenshots/04-get-profile.png)
 
-**Create a profile - 201**
+**Create - 201**
 
 ![Create profile](screenshots/05-create-profile.png)
 
-**Update a profile - 200**
+**Update - 200**
 
 ![Update profile](screenshots/06-update-profile.png)
 
-**Delete a profile - 200**
+**Delete - 200**
 
 ![Delete profile](screenshots/07-delete-profile.png)
 
-### Step 4. Skills
+## Step 4. Skills
 
-Skills work the same way as profiles. Each skill has a `profileId`, and a skill can't be added to a profile that doesn't exist.
+Each skill belongs to a profile through `profileId`.
 
-**Get all skills - 200**
+**Get all - 200**
 
-![Get skills](screenshots/08-get-skills.png)
+![Get all skills](screenshots/08-get-skills.png)
 
-**Create a skill - 201**
+**Create - 201**
 
 ![Create skill](screenshots/09-create-skill.png)
 
-**Update a skill - 200**
+**Update - 200**
 
 ![Update skill](screenshots/10-update-skill.png)
 
-**Delete a skill - 200**
+**Delete - 200**
 
 ![Delete skill](screenshots/11-delete-skill.png)
 
-### Step 5. Validation and errors
+## Step 5. Errors
 
-Validation runs before the controller. Other errors go to the error handler at the end of `app.js`.
+Every error is returned as JSON. `/api/error-test` is a test route that always gives 500.
 
 **Missing field - 400**
 
@@ -127,7 +94,7 @@ Validation runs before the controller. Other errors go to the error handler at t
 
 ![Broken JSON](screenshots/13-broken-json.png)
 
-**Profile doesn't exist - 404**
+**Profile not found - 404**
 
 ![Profile not found](screenshots/14-profile-not-found.png)
 
@@ -141,4 +108,6 @@ Validation runs before the controller. Other errors go to the error handler at t
 
 ## Summary
 
-TODO: write 4-6 sentences yourself
+At first I didn't really understand the task and how to work with Postman, and it took me some time to figure it out. It was also confusing that my changes didn't appear after I edited the data. Node.js reads the files only when it starts, so the server has to be restarted.
+
+Next I would add a database, so the data is not lost after a restart, and a search by name.
