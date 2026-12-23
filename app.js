@@ -12,17 +12,17 @@ app.use(express.json());
 app.use('/api/profiles', profileRoutes);
 app.use('/api/skills', skillRoutes);
 
-// only for checking the 500 response in Postman
+
 app.get('/api/error-test', () => {
   throw new Error('Test error');
 });
 
-// no route matched
+
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
 });
 
-// all errors end up here (4 arguments = error handler)
+
 app.use((err, req, res, next) => {
   console.error(err.message);
 
