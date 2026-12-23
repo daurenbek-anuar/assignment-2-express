@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "Assignment 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "03 Get all profiles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/profiles"
+      }
+    },
+    {
+      "name": "04 Get one profile",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/profiles/1"
+      }
+    },
+    {
+      "name": "05 Create profile",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/profiles",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Timur\",\n  \"email\": \"timur@example.com\",\n  \"title\": \"QA Engineer\",\n  \"bio\": \"Tests web applications\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "06 Update profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/profiles/3",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Timur\",\n  \"email\": \"timur@example.com\",\n  \"title\": \"Senior QA Engineer\",\n  \"bio\": \"Tests web applications\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "07 Delete profile",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "http://localhost:3000/api/profiles/3"
+      }
+    },
+    {
+      "name": "08 Get all skills",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/skills"
+      }
+    },
+    {
+      "name": "09 Create skill",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/skills",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"profileId\": 1,\n  \"name\": \"Docker\",\n  \"level\": \"Beginner\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10 Update skill",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/skills/4",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"profileId\": 1,\n  \"name\": \"Docker\",\n  \"level\": \"Intermediate\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "11 Delete skill",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "http://localhost:3000/api/skills/4"
+      }
+    },
+    {
+      "name": "12 Missing field",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/profiles",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Timur\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "13 Broken JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/profiles",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"name\": \"Timur\", ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "14 Profile not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/profiles/99"
+      }
+    },
+    {
+      "name": "15 Unknown route",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/projects"
+      }
+    },
+    {
+      "name": "16 Server error",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/error-test"
+      }
+    }
+  ]
+}
