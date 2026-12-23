@@ -37,7 +37,6 @@ function deleteProfile(req, res) {
     return res.status(404).json({ error: 'Profile not found' });
   }
 
-  // skills of a deleted profile are not needed anymore
   skillModel.removeByProfile(profile.id);
   res.json({ message: 'Profile deleted', profile });
 }
