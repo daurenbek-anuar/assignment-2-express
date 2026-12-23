@@ -1,7 +1,7 @@
 const requiredFields = ['name', 'email', 'title', 'bio'];
 
 function validateProfile(req, res, next) {
-  // body is undefined if the request was sent without JSON
+
   const body = req.body || {};
 
   for (const field of requiredFields) {
