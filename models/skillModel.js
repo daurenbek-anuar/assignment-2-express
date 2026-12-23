@@ -1,4 +1,3 @@
-// profileId shows which profile the skill belongs to
 let skills = [
   { id: 1, profileId: 1, name: 'Java', level: 'Intermediate' },
   { id: 2, profileId: 1, name: 'PostgreSQL', level: 'Beginner' },
